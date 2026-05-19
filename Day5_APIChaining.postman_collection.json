@@ -1,0 +1,254 @@
+{
+  "info": {
+    "_postman_id": "a7427f5a-d449-4db3-b32f-508c8c223ebe",
+    "name": "Day5_APIChaining",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "26690247"
+  },
+  "item": [
+    {
+      "name": "createuser",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "//generate random text\r",
+              "const text = Math.random().toString(36).substring(2);\r",
+              "const email = text + \"@gmail.com\";\r",
+              "pm.collectionVariables.set(\"username\", \"abcxyz\"); \r",
+              "pm.collectionVariables.set(\"useremail\", email); "
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "\r",
+              "const jsonData = pm.response.json(); \r",
+              "pm.collectionVariables.set(\"userid\", jsonData.id);  "
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \r\n\"name\": \"{{username}}\", \r\n\"gender\": \"male\", \r\n\"email\": \"{{useremail}}\", \r\n\"status\":  \"inactive\" \r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://gorest.co.in/public/v2/users",
+          "protocol": "https",
+          "host": [
+            "gorest",
+            "co",
+            "in"
+          ],
+          "path": [
+            "public",
+            "v2",
+            "users"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "getuser",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Validate JSON fields\", () => { \r",
+              "const jsonData = pm.response.json(); \r",
+              "pm.expect(jsonData.id).to.eql(pm.collectionVariables.get(\"userid\")); \r",
+              "pm.expect(jsonData.email).to.eql(pm.collectionVariables.get(\"useremail\")); \r",
+              "pm.expect(jsonData.name).to.eql(pm.collectionVariables.get(\"username\")); \r",
+              "}); "
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://gorest.co.in/public/v2/users/{{userid}}",
+          "protocol": "https",
+          "host": [
+            "gorest",
+            "co",
+            "in"
+          ],
+          "path": [
+            "public",
+            "v2",
+            "users",
+            "{{userid}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "updateuser",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "//generate random text\r",
+              "const text = Math.random().toString(36).substring(2);\r",
+              "const email = text + \"@gmail.com\"; \r",
+              "console.log(email);\r",
+              "pm.collectionVariables.set(\"username\", \"abc123\"); \r",
+              "pm.collectionVariables.set(\"useremail\", email);  "
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Validate JSON fields\", () => { \r",
+              "const jsonData = pm.response.json(); \r",
+              "pm.expect(jsonData.id).to.eql(pm.collectionVariables.get(\"userid\")); \r",
+              "pm.expect(jsonData.email).to.eql(pm.collectionVariables.get(\"useremail\")); \r",
+              "pm.expect(jsonData.name).to.eql(pm.collectionVariables.get(\"username\")); \r",
+              "}); "
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \r\n\"name\": \"{{username}}\", \r\n\"email\": \"{{useremail}}\", \r\n\"status\": \"active\" \r\n} ",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://gorest.co.in/public/v2/users/{{userid}}",
+          "protocol": "https",
+          "host": [
+            "gorest",
+            "co",
+            "in"
+          ],
+          "path": [
+            "public",
+            "v2",
+            "users",
+            "{{userid}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "deleteuser",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.collectionVariables.unset(\"username\");\r",
+              "pm.collectionVariables.unset(\"useremail\");\r",
+              "pm.collectionVariables.unset(\"userid\");"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": ""
+        },
+        "url": {
+          "raw": "https://gorest.co.in/public/v2/users/{{userid}}",
+          "protocol": "https",
+          "host": [
+            "gorest",
+            "co",
+            "in"
+          ],
+          "path": [
+            "public",
+            "v2",
+            "users",
+            "{{userid}}"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "4cc20c060146d119e5fe8e079769290df91c6a625c6fdb211d1ba401b5c4d64f",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ]
+}
